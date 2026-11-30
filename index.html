@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Audiora – Katalog Musik Indonesia</title>
+<style>
+:root{--bg:#fff;--sf:#f5f5f5;--bd:#e4e4e4;--tx:#121212;--mu:#6a6a6a;--ac:#1db954;--acd:#0f7a35;--acs:#e6f7ec;--on:#06210f;--rd:#c0392b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--sf:#1c1c1c;--bd:#2c2c2c;--tx:#f2f2f2;--mu:#9a9a9a;--acd:#3ddc7a;--acs:#12301d;--rd:#ff7b6b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121212;--sf:#1c1c1c;--bd:#2c2c2c;--tx:#f2f2f2;--mu:#9a9a9a;--acd:#3ddc7a;--acs:#12301d;--rd:#ff7b6b;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.02em}h2{font-size:17px;margin:0 0 10px}p{margin:0}
+.mu{color:var(--mu)}.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+aside{background:var(--sf);border-right:1px solid var(--bd);padding:22px 14px;display:flex;flex-direction:column;gap:4px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:19px;padding:0 10px 18px}
+.logo i{width:26px;height:26px;border-radius:50%;background:var(--ac);display:grid;place-items:center}
+.logo i:after{content:"";width:9px;height:9px;border-radius:50%;background:var(--sf)}
+nav a{display:block;padding:9px 12px;border-radius:8px;color:var(--tx);text-decoration:none;font-weight:500;border-left:3px solid transparent}
+nav a:hover{background:var(--bd)}nav a.on{background:var(--bg);border-left-color:var(--ac);font-weight:700}
+.foot{margin-top:auto;font-size:12px;color:var(--mu);padding:10px}
+main{padding:30px 34px 50px;max-width:1080px;width:100%}
+.head{margin-bottom:22px}
+.seg{display:inline-flex;border:1px solid var(--bd);border-radius:999px;padding:3px;background:var(--sf);flex-wrap:wrap}
+.seg button{border:0;background:none;color:var(--tx);padding:6px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.seg button:disabled{opacity:.45;cursor:not-allowed}.seg button.on{background:var(--ac);color:var(--on);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--bd);border-radius:12px;margin:18px 0}
+.stats div{padding:16px 18px;border-right:1px solid var(--bd)}.stats div:last-child{border:0}
+.stats b{display:block;font-size:24px;letter-spacing:-.02em}.stats span{color:var(--mu);font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.box{border:1px solid var(--bd);border-radius:12px;padding:18px}
+.ck{list-style:none;margin:0;padding:0}.ck li{padding:5px 0;display:flex;gap:9px}.ck li:before{content:"✓";color:var(--acd);font-weight:700}
+.dec{display:flex;align-items:flex-end;gap:7px;height:110px;margin-top:6px}
+.dec div{flex:1;background:var(--ac);border-radius:4px 4px 0 0;position:relative;min-height:3px}
+.dec div span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--mu)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.steps a{border:1px solid var(--bd);border-radius:12px;padding:16px;color:inherit;text-decoration:none}
+.steps a:hover{border-color:var(--ac)}.steps b{display:block;margin-bottom:3px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--mu);font-size:13px;padding:9px 10px;border-bottom:1px solid var(--bd)}
+td{padding:9px 10px;border-bottom:1px solid var(--bd)}tr:last-child td{border:0}td.hl{background:var(--acs)}
+.num{text-align:right;font-variant-numeric:tabular-nums}.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:12px}
+.bar{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:14px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mu)}
+select,input{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);min-width:150px}
+button.go{background:var(--ac);color:var(--on);border:0;border-radius:999px;padding:9px 20px;font:inherit;font-weight:700;cursor:pointer}
+button.go:disabled{opacity:.5;cursor:wait}button.gh{background:none;border:1px solid var(--bd);color:var(--tx);border-radius:999px;padding:8px 16px;font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.res{min-height:40px;padding:10px 14px;border-radius:10px;background:var(--acs);margin-bottom:12px;color:var(--tx)}
+.res.er{background:none;border:1px solid var(--rd);color:var(--rd)}
+.pg{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:var(--mu);font-size:13px}
+.pg button{margin-left:6px}
+.cb{display:flex;gap:14px;flex-wrap:wrap;align-items:center}.cb label{flex-direction:row;align-items:center;gap:6px;color:var(--tx)}.cb input{min-width:0}
+.bars{margin:6px 0 20px}.bars h3{font-size:14px;margin:12px 0 6px}
+.br{display:grid;grid-template-columns:120px 1fr 90px;gap:10px;align-items:center;font-size:13px;padding:3px 0}
+.br i{display:block;height:14px;border-radius:4px;background:var(--bd)}.br i.f{background:var(--ac)}
+.fast{color:var(--acd);font-weight:700}
+.ana p{margin-top:8px}
+#ld{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:9;transition:opacity .4s}
+#ld div{text-align:center}#ld .logo{justify-content:center;font-size:26px}
+@media (max-width:760px){.app{grid-template-columns:1fr}aside{flex-direction:row;flex-wrap:wrap;align-items:center;border:0;border-bottom:1px solid var(--bd);padding:12px}.logo{padding:0 8px 0 0}.foot{display:none}main{padding:20px 16px 40px}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--bd)}.grid,.steps{grid-template-columns:1fr}.br{grid-template-columns:90px 1fr 74px}}
+[hidden]{display:none!important}.lc{border:1px solid var(--bd);border-radius:12px;padding:18px 20px;margin-bottom:14px}.lc h3{font-size:16px;margin:0}.lc p{margin:2px 0 8px;font-size:13px}.lg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-top:6px}.lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}.ana h2{margin-top:0}
+</style>
+</head>
+<body>
+<div id="ld"><div><div class="logo"><i></i>Audiora</div><p class="mu" id="ldt">Memuat dataset musik…</p></div></div>
+<div class="app">
+<aside>
+<div class="logo"><i></i>Audiora</div>
+<nav><a href="#dashboard" data-p="dashboard">Dashboard</a><a href="#katalog" data-p="katalog">Katalog Musik</a><a href="#analisis" data-p="analisis">Analisis Algoritma</a></nav>
+<div class="foot">Dataset: MusicBrainz, lagu dengan catatan rilis di Indonesia.</div>
+</aside>
+<main>
+<section id="p-dashboard">
+<div class="head"><h1>Dashboard</h1><p class="mu">Ringkasan dataset yang sedang dipakai di katalog dan analisis.</p></div>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="seg" id="d-size"></div><button class="gh" id="d-up">Muat CSV lain</button><input type="file" id="d-file" accept=".csv,.tsv,.txt" hidden></div><p class="mu" id="d-hint" style="margin-top:10px"></p>
+<div class="stats" id="d-stats"></div>
+<div class="grid">
+<div class="box"><h2>Validasi dan pembersihan data</h2><ul class="ck" id="d-ck"></ul></div>
+<div class="box"><h2>Lagu per dekade rilis</h2><div class="dec" id="d-dec"></div><div style="height:18px"></div></div>
+</div>
+<div class="box" style="margin-top:18px"><h2>Atribut dataset</h2><div class="tw" style="border:0"><table><tr><th>Atribut</th><th>Tipe data</th><th>Kegunaan</th></tr>
+<tr><td>Judul lagu</td><td>String</td><td>Searching dan sorting</td></tr><tr><td>Artis</td><td>String</td><td>Searching dan sorting</td></tr>
+<tr><td>Tahun rilis</td><td>Integer</td><td>Searching dan sorting</td></tr><tr><td>Durasi lagu</td><td>Integer (detik), tampil menit:detik</td><td>Searching dan sorting</td></tr></table></div></div>
+<div class="steps"><a href="#katalog"><b>Katalog Musik</b><span class="mu">Lihat daftar lagu, cari, lalu urutkan dengan algoritma pilihan.</span></a>
+<a href="#analisis"><b>Analisis Algoritma</b><span class="mu">Jalankan benchmark dan bandingkan waktu eksekusi.</span></a>
+<a href="#analisis"><b>Hasil dan kesimpulan</b><span class="mu">Tabel, grafik, dan analisis otomatis untuk laporan.</span></a></div>
+</section>
+
+<section id="p-katalog" hidden>
+<div class="head"><h1>Katalog Musik</h1><p class="mu" id="c-sub"></p></div>
+<div class="bar">
+<div class="seg" id="c-mode"><button data-v="search" class="on">Searching</button><button data-v="sort">Sorting</button></div>
+<label>Kategori<select id="c-size"></select></label>
+<label>Atribut<select id="c-attr"><option value="judul">Judul lagu</option><option value="artis">Artis</option><option value="tahun">Tahun rilis</option><option value="durasi">Durasi</option></select></label>
+<label>Algoritma<select id="c-algo"></select></label>
+<label id="c-qw">Kata kunci (sama persis)<input id="c-q"></label>
+<label id="c-ow" hidden>Urutan<select id="c-ord"><option value="asc">Ascending</option><option value="desc">Descending</option></select></label>
+<button class="go" id="c-go">Jalankan pencarian</button><button class="gh" id="c-reset">Reset</button>
+</div>
+<div class="res" id="c-res">Pilih operasi, kategori, atribut, dan algoritma, lalu jalankan.</div>
+<div class="box ana" id="c-ana" style="margin-bottom:12px" hidden></div>
+<div class="tw"><table><thead><tr><th>No</th><th>Judul lagu</th><th>Artis</th><th class="num">Tahun rilis</th><th class="num">Durasi</th></tr></thead><tbody id="c-body"></tbody></table></div>
+<div class="pg"><span id="c-info"></span><span><button class="gh" id="c-prev">Sebelumnya</button><button class="gh" id="c-next">Berikutnya</button></span></div>
+</section>
+
+<section id="p-analisis" hidden>
+<div class="head"><h1>Analisis Algoritma</h1><p class="mu">Pilih dataset dan algoritma, lalu catat waktu eksekusi tiap algoritma.</p></div>
+<div class="bar">
+<div class="seg" id="b-type"><button data-v="sort" class="on">Sorting</button><button data-v="search">Searching</button></div>
+<label>Atribut<select id="b-attr"><option value="judul">Judul lagu</option><option value="artis">Artis</option><option value="tahun">Tahun rilis</option><option value="durasi">Durasi</option></select></label>
+<label>Ukuran dataset<select id="b-size"></select></label>
+<button class="go" id="b-go">Jalankan benchmark</button>
+</div>
+<div class="box" style="margin-bottom:14px"><div class="cb" id="b-algos"></div></div>
+<div class="res" id="b-res">Belum ada hasil. Jalankan benchmark untuk melihat tabel dan grafik.</div>
+<div id="b-out"></div>
+</section>
+</main>
+</div>
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s),tick=()=>new Promise(r=>setTimeout(r,30));
+let ALL=[],SIZES={},VAL={},size="S";const SN={S:"Small",M:"Medium",L:"Large"},SN2={S:"Small (kecil)",M:"Medium (menengah)",L:"Large (besar)"},RG={S:"100–900",M:"1.000–9.000",L:"10.000–15.000"},cache={};
+const ATTR={judul:{k:"jl",n:"Judul lagu",txt:1,col:1},artis:{k:"al",n:"Artis",txt:1,col:2},tahun:{k:"t",n:"Tahun rilis",col:3},durasi:{k:"d",n:"Durasi",col:4}};
+function parseTable(t){t=t.replace(/^\uFEFF/,"");const h=t.split(/\r?\n/)[0],dl=h.includes("\t")?"\t":h.split(";").length>h.split(",").length?";":",";
+const out=[];let row=[],f="",q=0;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=0}else f+=c}else if(c=='"'&&f==="")q=1;else if(c==dl){row.push(f);f=""}else if(c=="\n"||c=="\r"){if(c=="\r"&&t[i+1]=="\n")i++;row.push(f);out.push(row);row=[];f=""}else f+=c}
+if(f!==""||row.length){row.push(f);out.push(row)}return out.filter(r=>r.some(x=>x.trim()!==""))}
+function loadData(text,src){const rs=parseTable(text).slice(1);let bad=0,dup=0;const seen=new Set,o=[];
+for(let r of rs){r=r.map(x=>x.trim());while(r.length&&r[r.length-1]==="")r.pop();if(r.length<4){bad++;continue}const d=+r[r.length-1],y=r[r.length-2],a=r[r.length-3],j=r.slice(0,-3).join(" ").trim();
+if(!j||!a||!/^\d{4}$/.test(y)||!(d>0)){bad++;continue}const key=j.toLowerCase()+"|"+a.toLowerCase()+"|"+y+"|"+d;if(seen.has(key)){dup++;continue}seen.add(key);o.push({judul:j,artis:a,t:+y,d:Math.round(d),jl:j.toLowerCase(),al:a.toLowerCase()})}
+if(!o.length)return false;ALL=o;VAL={raw:rs.length,bad,dup,src};const n=o.length;SIZES={};SIZES.S=Math.min(n,900);if(n>=1000)SIZES.M=Math.min(n,9000);if(n>=10000)SIZES.L=Math.min(n,15000);
+for(const k in cache)delete cache[k];size="S";return true}
+const fd=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0"),fn=n=>n.toLocaleString("id-ID");
+const fm=ms=>ms<.01?(ms*1000).toFixed(2)+" µs":ms<1?ms.toFixed(3)+" ms":ms<100?ms.toFixed(2)+" ms":Math.round(ms).toLocaleString("id-ID")+" ms";
+const data=()=>ALL.slice(0,SIZES[size]);
+const SORT={
+bubble(a,k){const n=a.length;for(let i=0;i<n-1;i++){let s=0;for(let j=0;j<n-1-i;j++)if(a[j][k]>a[j+1][k]){const t=a[j];a[j]=a[j+1];a[j+1]=t;s=1}if(!s)break}return a},
+selection(a,k){const n=a.length;for(let i=0;i<n-1;i++){let m=i;for(let j=i+1;j<n;j++)if(a[j][k]<a[m][k])m=j;if(m!==i){const t=a[i];a[i]=a[m];a[m]=t}}return a},
+insertion(a,k){for(let i=1;i<a.length;i++){const x=a[i];let j=i-1;while(j>=0&&a[j][k]>x[k]){a[j+1]=a[j];j--}a[j+1]=x}return a},
+merge(a,k){if(a.length<2)return a;const m=a.length>>1,l=SORT.merge(a.slice(0,m),k),r=SORT.merge(a.slice(m),k),o=[];let i=0,j=0;while(i<l.length&&j<r.length)o.push(l[i][k]<=r[j][k]?l[i++]:r[j++]);while(i<l.length)o.push(l[i++]);while(j<r.length)o.push(r[j++]);return o}};
+const ex=(a,k,x,i)=>{let l=i,r=i;while(l>0&&a[l-1][k]===x)l--;while(r<a.length-1&&a[r+1][k]===x)r++;return a.slice(l,r+1)};
+const SEARCH={
+linear(a,k,x){const o=[];for(let i=0;i<a.length;i++)if(a[i][k]===x)o.push(a[i]);return o},
+binary(a,k,x){let l=0,r=a.length-1;while(l<=r){const m=(l+r)>>1;if(a[m][k]===x)return ex(a,k,x,m);a[m][k]<x?l=m+1:r=m-1}return[]},
+jump(a,k,x){const n=a.length,s=Math.floor(Math.sqrt(n));let p=0;while(p<n&&a[Math.min(p+s,n)-1][k]<x)p+=s;for(let i=p;i<Math.min(p+s,n);i++){if(a[i][k]===x)return ex(a,k,x,i);if(a[i][k]>x)break}return[]},
+interp(a,k,x){let l=0,r=a.length-1;while(l<=r&&x>=a[l][k]&&x<=a[r][k]){if(a[l][k]===a[r][k])return a[l][k]===x?ex(a,k,x,l):[];const p=l+Math.floor((x-a[l][k])*(r-l)/(a[r][k]-a[l][k]));if(a[p][k]===x)return ex(a,k,x,p);a[p][k]<x?l=p+1:r=p-1}return[]},
+hash(a,k,x,h){return h.get(x)||[]}};
+const AL={bubble:["Bubble Sort","O(n²)","O(1)"],selection:["Selection Sort","O(n²)","O(1)"],insertion:["Insertion Sort","O(n²)","O(1)"],merge:["Merge Sort","O(n log n)","O(n)"],linear:["Linear Search","O(n)","O(1)"],binary:["Binary Search","O(log n)","O(1)"],jump:["Jump Search","O(√n)","O(1)"],interp:["Interpolation Search","O(log log n)","O(1)"],hash:["Hash Search","O(1) rata-rata","O(n)"]};
+const SA=["bubble","selection","insertion","merge"],QA=["linear","binary","jump","interp","hash"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const EST={bubble:n=>n*(n-1)/2,selection:n=>n*(n-1)/2,insertion:n=>n*n/4,merge:n=>n*Math.log2(n),linear:n=>n,binary:n=>Math.log2(n),jump:n=>2*Math.sqrt(n),interp:n=>Math.log2(Math.log2(n)||1)+1,hash:n=>1};
+const CS={
+bubble(a,k){const n=a.length;let c=0,w=0;for(let i=0;i<n-1;i++){let s=0;for(let j=0;j<n-1-i;j++){c++;if(a[j][k]>a[j+1][k]){const t=a[j];a[j]=a[j+1];a[j+1]=t;w++;s=1}}if(!s)break}return[c,w]},
+selection(a,k){const n=a.length;let c=0,w=0;for(let i=0;i<n-1;i++){let m=i;for(let j=i+1;j<n;j++){c++;if(a[j][k]<a[m][k])m=j}if(m!==i){const t=a[i];a[i]=a[m];a[m]=t;w++}}return[c,w]},
+insertion(a,k){let c=0,w=0;for(let i=1;i<a.length;i++){const x=a[i];let j=i-1;while(j>=0){c++;if(a[j][k]>x[k]){a[j+1]=a[j];w++;j--}else break}a[j+1]=x}return[c,w]},
+merge(a,k){let c=0,w=0;const ms=a=>{if(a.length<2)return a;const m=a.length>>1,l=ms(a.slice(0,m)),r=ms(a.slice(m)),o=[];let i=0,j=0;while(i<l.length&&j<r.length){c++;w++;o.push(l[i][k]<=r[j][k]?l[i++]:r[j++])}while(i<l.length){o.push(l[i++]);w++}while(j<r.length){o.push(r[j++]);w++}return o};ms(a);return[c,w]}};
+const CQ={linear:a=>a.length,hash:()=>1,
+binary(a,k,x){let l=0,r=a.length-1,c=0;while(l<=r){const m=(l+r)>>1;c++;if(a[m][k]===x)break;a[m][k]<x?l=m+1:r=m-1}return c},
+jump(a,k,x){const n=a.length,s=Math.floor(Math.sqrt(n));let p=0,c=0;while(p<n){c++;if(a[Math.min(p+s,n)-1][k]>=x)break;p+=s}for(let i=p;i<Math.min(p+s,n);i++){c++;if(a[i][k]>=x)break}return c},
+interp(a,k,x){let l=0,r=a.length-1,c=0;while(l<=r&&x>=a[l][k]&&x<=a[r][k]){c++;if(a[l][k]===a[r][k])break;const p=l+Math.floor((x-a[l][k])*(r-l)/(a[r][k]-a[l][k]));if(a[p][k]===x)break;a[p][k]<x?l=p+1:r=p-1}return c}};
+const AI={
+bubble:["membandingkan dua elemen bersebelahan dan menukarnya bila urutannya salah, diulang sampai satu putaran penuh tanpa pertukaran","Kasus terbaik O(n) jika data sudah terurut, rata-rata dan terburuk O(n²).","Paling banyak melakukan pertukaran, sehingga biasanya paling lambat di antara algoritma sorting."],
+selection:["mencari elemen terkecil dari bagian yang belum terurut, lalu menukarnya ke posisi depan","Selalu O(n²) pada semua kasus karena tetap memindai seluruh sisa data.","Jumlah perbandingan tidak bergantung pada kondisi data, tetapi pertukarannya paling sedikit (maksimal n−1)."],
+insertion:["menyisipkan tiap elemen ke posisi yang tepat di bagian kiri yang sudah terurut dengan menggeser elemen yang lebih besar","Terbaik O(n) pada data hampir terurut, rata-rata dan terburuk O(n²).","Biasanya paling cepat di antara tiga algoritma O(n²) dan bersifat stabil."],
+merge:["membagi data menjadi dua bagian secara rekursif, mengurutkan masing-masing, lalu menggabungkannya","O(n log n) pada kasus terbaik, rata-rata, maupun terburuk.","Waktunya stabil, tetapi butuh memori tambahan O(n) untuk proses penggabungan."],
+linear:["memeriksa data satu per satu dari awal sampai akhir","Terbaik O(1) jika data ada di posisi pertama, rata-rata dan terburuk O(n).","Tidak butuh data terurut dan memindai seluruh data untuk mengumpulkan semua lagu yang cocok."],
+binary:["membagi dua rentang pencarian pada data terurut dan membuang separuh yang tidak mungkin berisi nilai target","Terbaik O(1), rata-rata dan terburuk O(log n).","Syaratnya data terurut (pengurutan awal tidak dihitung dalam waktu). Lagu bernilai sama dikumpulkan di sekitar posisi yang ditemukan."],
+jump:["melompat dengan langkah √n pada data terurut sampai melewati nilai target, lalu mencari linear di dalam blok itu","O(√n) pada kasus rata-rata dan terburuk.","Data harus terurut (tidak dihitung dalam waktu). Lebih lambat dari Binary, tetapi hanya bergerak maju."],
+interp:["memperkirakan posisi target dari nilai di ujung rentang pada data angka yang terurut","O(log log n) bila data tersebar merata, terburuk O(n).","Hanya untuk atribut angka. Kinerjanya turun bila nilai menumpuk, seperti tahun rilis."],
+hash:["mengubah kunci menjadi alamat pada tabel hash sehingga data ditemukan langsung tanpa memindai","O(1) rata-rata, terburuk O(n) bila banyak tabrakan.","Tabel hash dibuat lebih dulu (tidak dihitung dalam waktu) dan memakai memori tambahan O(n)."]};
+function catAna(al,v,o,ms,c,q){const n=SIZES[size],A=AI[al],at=ATTR[v],ty=at.txt?"teks":"angka",e=Math.round(EST[al](n));let h=`<h2>Analisis ${AL[al][0]}</h2><p><b>Cara kerja:</b> ${A[0]}.</p>`;
+if(cm=="sort"){const ds=$("#c-ord").value=="desc";h+=`<p><b>Pada perintah ini:</b> ${fn(n)} lagu (kategori ${SN[size]}) diurutkan berdasarkan ${at.n.toLowerCase()} (${ty}) secara ${ds?"descending":"ascending"} dalam ${fm(ms)}. Tercatat ${fn(c[0])} perbandingan dan ${fn(c[1])} ${al=="merge"?"penyalinan elemen":"pertukaran atau penggeseran"}; perkiraan teoretisnya ≈ ${fn(e)} perbandingan.${ds?" Descending didapat dengan membalik hasil ascending (tambahan O(n)).":""}</p>`}
+else h+=`<p><b>Pada perintah ini:</b> mencari "${esc(q)}" pada ${at.n.toLowerCase()} (${ty}) di ${fn(n)} lagu (kategori ${SN[size]}). Ditemukan ${fn(o.length)} lagu dalam ${fm(ms)} dengan ${fn(c)} perbandingan, sekitar ${(c/n*100).toFixed(2)}% dari seluruh data (perkiraan teoretis ≈ ${fn(e)}).</p>`;
+h+=`<p><b>Kompleksitas:</b> waktu ${AL[al][1]}, ruang ${AL[al][2]}. ${A[1]}</p><p><b>Catatan:</b> ${A[2]}</p>`;const b=$("#c-ana");b.innerHTML=h;b.hidden=0}
+const COL=["#1db954","#3b82f6","#f59e0b","#8b5cf6","#ef4444"];
+function lineChart(ttl,sub,xs,ser,fy,lg){const W=760,H=290,L=74,R=24,T=16,B=38,pw=W-L-R,ph=H-T-B,all=ser.flatMap(s=>s.v),mn=Math.min(...all),mx=Math.max(...all),tk=[];let y;
+if(lg){const a=Math.floor(Math.log10(mn)),b=Math.max(Math.ceil(Math.log10(mx)),a+1);for(let i=a;i<=b;i++)tk.push(10**i);y=v=>T+ph*(1-(Math.log10(v)-a)/(b-a))}
+else{for(let i=0;i<=4;i++)tk.push(mx/4*i);y=v=>T+ph*(1-v/(mx||1))}
+const x=i=>xs.length>1?L+pw*i/(xs.length-1):L+pw/2;let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${ttl}">`;
+tk.forEach(t=>s+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--bd)" stroke-dasharray="2 4"/><text x="${L-8}" y="${y(t)+4}" text-anchor="end" font-size="11" fill="var(--mu)">${fy(t)}</text>`);
+xs.forEach((t,i)=>s+=`<text x="${x(i)}" y="${H-12}" text-anchor="middle" font-size="11" fill="var(--mu)">${t}</text>`);
+ser.forEach((q,j)=>{const c=COL[j%5];s+=`<polyline fill="none" stroke="${c}" stroke-width="2" points="${q.v.map((v,i)=>x(i)+","+y(v)).join(" ")}"/>`+q.v.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4.5" fill="${c}"><title>${q.n} · ${xs[i]}: ${fy(v)}</title></circle>`).join("")});
+return `<div class="lc"><h3>${ttl}</h3><p class="mu">${sub}</p>${s}</svg><div class="lg">${ser.map((q,j)=>`<span><i style="background:${COL[j%5]}"></i>${q.n}</span>`).join("")}</div></div>`}
+const fc=v=>v>=1e6?(v/1e6).toFixed(v>=1e7?0:1)+" jt":v>=1e3?Math.round(v/1e3)+" rb":String(Math.round(v)),fx=r=>r<10?r.toFixed(1):Math.round(r).toLocaleString("id-ID");let LOGY=true;
+
+const sorted=(k)=>{const c=size+k;return cache[c]||(cache[c]=data().sort((x,y)=>x[k]<y[k]?-1:x[k]>y[k]?1:0))};
+const hmap=(a,k)=>{const h=new Map;for(const r of a){(h.get(r[k])||h.set(r[k],[]).get(r[k])).push(r)}return h};
+function seg(el,cb){el.onclick=e=>{const b=e.target.closest("button");if(!b)return;[...el.children].forEach(c=>c.classList.toggle("on",c===b));cb(b.dataset.v)}}
+const opts=(ids,dis)=>ids.map(i=>`<option value="${i}"${dis&&dis(i)?" disabled":""}>${AL[i][0]} – ${AL[i][1]}</option>`).join("");
+/* Dashboard */
+function dash(){const d=data(),ys=d.map(r=>r.t),au=new Set(d.map(r=>r.al)).size,avg=Math.round(d.reduce((s,r)=>s+r.d,0)/d.length);
+$("#d-stats").innerHTML=[[fn(d.length),"Total lagu"],[au,"Artis unik"],Math.min(...ys)+"–"+Math.max(...ys),fd(avg)].map((x,i)=>Array.isArray(x)?`<div><b>${x[0]}</b><span>${x[1]}</span></div>`:`<div><b>${x}</b><span>${i==2?"Rentang tahun rilis":"Rata-rata durasi"}</span></div>`).join("");
+$("#d-ck").innerHTML=[`${fn(VAL.raw)} baris terbaca dari ${VAL.src}`,`${fn(VAL.bad)} baris dibuang (atribut tidak lengkap atau tidak valid)`,`${fn(VAL.dup)} baris duplikat dibuang`,`${fn(ALL.length)} lagu siap dipakai, durasi dalam detik`].map(t=>`<li>${t}</li>`).join("");
+$("#d-hint").textContent=SIZES.M?"":"Dataset ini baru masuk kategori Small. Untuk menguji Medium dan Large, naikkan TARGET_DATA di ambil_dataset.py, lalu muat CSV barunya.";
+const dc={};d.forEach(r=>{const k=Math.floor(r.t/10)*10;dc[k]=(dc[k]||0)+1});const mx=Math.max(...Object.values(dc));
+$("#d-dec").innerHTML=Object.keys(dc).map(k=>`<div title="${dc[k]} lagu" style="height:${dc[k]/mx*100}%"><span>${k}an</span></div>`).join("");}
+function buildSizes(){const ks=["S","M","L"];$("#d-size").innerHTML=ks.map(k=>SIZES[k]?`<button data-v="${k}" class="${k==size?"on":""}" title="${fn(SIZES[k])} lagu dipakai">${SN2[k]} · ${RG[k]}</button>`:`<button disabled title="Butuh minimal ${k=="M"?"1.000":"10.000"} lagu">${SN2[k]} · belum tersedia</button>`).join("");
+$("#c-size").innerHTML=ks.filter(k=>SIZES[k]).map(k=>`<option value="${k}"${k==size?" selected":""}>${SN2[k]} · ${RG[k]}</option>`).join("");
+$("#b-size").innerHTML=ks.filter(k=>SIZES[k]).map(k=>`<option value="${k}">${SN[k]} (${fn(SIZES[k])} data)</option>`).join("")+(Object.keys(SIZES).length>1?`<option value="ALL">Semua ukuran</option>`:"")}
+seg($("#d-size"),v=>{size=v;buildSizes();dash();catReset()});
+$("#c-size").onchange=e=>{size=e.target.value;buildSizes();dash();catReset()};
+/* Katalog */
+let rows=[],pg=0,hl=0,cm="search";const PS=20;
+function catAlgo(){const a=ATTR[$("#c-attr").value];$("#c-algo").innerHTML=opts(cm=="sort"?SA:QA,i=>i=="interp"&&a.txt);const q=ALL[Math.min(3,ALL.length-1)],v=$("#c-attr").value;$("#c-q").placeholder="mis. "+(v=="judul"?q.judul:v=="artis"?q.artis:v=="tahun"?q.t:fd(q.d))}
+function catShow(){const n=rows.length,t=Math.max(1,Math.ceil(n/PS));pg=Math.min(pg,t-1);
+$("#c-body").innerHTML=n?rows.slice(pg*PS,pg*PS+PS).map((r,i)=>`<tr><td class="mu">${pg*PS+i+1}</td><td class="${hl==1?"hl":""}">${esc(r.judul)}</td><td class="${hl==2?"hl":""}">${esc(r.artis)}</td><td class="num ${hl==3?"hl":""}">${r.t}</td><td class="num ${hl==4?"hl":""}">${fd(r.d)}</td></tr>`).join(""):`<tr><td colspan="5" class="mu">Tidak ada lagu yang cocok. Periksa ejaan, pencarian ini mencari yang sama persis.</td></tr>`;
+$("#c-info").textContent=n?`Menampilkan ${pg*PS+1}–${Math.min(n,pg*PS+PS)} dari ${fn(n)} lagu`:"0 lagu";$("#c-prev").disabled=pg==0;$("#c-next").disabled=pg>=t-1}
+function catReset(){$("#c-ana").hidden=1;rows=data();pg=0;hl=0;$("#c-sub").textContent=`Dataset ${SN[size]}: ${fn(SIZES[size])} lagu. Cari atau urutkan memakai algoritma pilihan.`;const r=$("#c-res");r.className="res";r.textContent="Pilih operasi, atribut, dan algoritma, lalu jalankan.";catShow()}
+function parseQ(v,s){s=s.trim();if(!s)return null;if(v=="judul"||v=="artis")return s.toLowerCase();if(v=="tahun")return /^\d{4}$/.test(s)?+s:null;const m=s.match(/^(\d+):(\d{2})$/);return m?+m[1]*60+ +m[2]:/^\d+$/.test(s)?+s:null}
+async function catGo(){const v=$("#c-attr").value,k=ATTR[v].k,al=$("#c-algo").value,res=$("#c-res"),go=$("#c-go");res.className="res";$("#c-ana").hidden=1;
+if(cm=="search"){const x=parseQ(v,$("#c-q").value);if(x===null){res.className="res er";res.textContent=v=="tahun"?"Masukkan tahun 4 digit, misalnya 2019.":v=="durasi"?"Masukkan durasi seperti 3:45 atau dalam detik.":"Isi kata kunci terlebih dahulu.";return}
+go.disabled=1;res.textContent="Memproses…";await tick();const a=al=="linear"||al=="hash"?data():sorted(k),h=al=="hash"?hmap(a,k):null;let o;const t0=performance.now();for(let i=0;i<100;i++)o=SEARCH[al](a,k,x,h);const ms=Math.max((performance.now()-t0)/100,.0001);
+rows=o;pg=0;hl=ATTR[v].col;res.innerHTML=`<b>${AL[al][0]}</b> menemukan <b>${fn(o.length)}</b> lagu dalam ${fm(ms)} (rata-rata 100 kali jalan, kompleksitas ${AL[al][1]}).`;catAna(al,v,o,ms,CQ[al](a,k,x,h),$("#c-q").value.trim());}
+else{go.disabled=1;res.textContent="Memproses… algoritma kuadratik bisa memakan beberapa detik pada dataset besar.";await tick();const t0=performance.now();let o=SORT[al](data(),k);if($("#c-ord").value=="desc")o=o.slice().reverse();const ms=Math.max(performance.now()-t0,.0005);
+rows=o;pg=0;hl=ATTR[v].col;res.innerHTML=`<b>${AL[al][0]}</b> mengurutkan <b>${fn(o.length)}</b> lagu berdasarkan ${ATTR[v].n.toLowerCase()} (${$("#c-ord").value=="desc"?"descending":"ascending"}) dalam ${fm(ms)}. Kompleksitas ${AL[al][1]}.`;res.textContent+=" Menghitung jumlah operasi…";await tick();catAna(al,v,o,ms,CS[al](data(),k),"")}
+go.disabled=0;catShow()}
+seg($("#c-mode"),v=>{cm=v;$("#c-qw").hidden=v=="sort";$("#c-ow").hidden=v!="sort";$("#c-go").textContent=v=="sort"?"Jalankan pengurutan":"Jalankan pencarian";catAlgo()});
+$("#c-attr").onchange=catAlgo;$("#c-go").onclick=catGo;$("#c-reset").onclick=catReset;$("#c-q").onkeydown=e=>{if(e.key=="Enter")catGo()};
+$("#c-prev").onclick=()=>{pg--;catShow()};$("#c-next").onclick=()=>{pg++;catShow()};
+/* Analisis */
+let bt="sort",BR={sort:{},search:{}};
+function bAlgos(){const txt=ATTR[$("#b-attr").value].txt;$("#b-algos").innerHTML=`<span class="mu">Algoritma:</span>`+(bt=="sort"?SA:QA).map(i=>`<label><input type="checkbox" value="${i}" ${i=="interp"&&txt?"disabled":"checked"}>${AL[i][0]}</label>`).join("")}
+seg($("#b-type"),v=>{bt=v;bAlgos();bRender()});$("#b-attr").onchange=()=>{bAlgos()};
+async function bench(){const v=$("#b-attr").value,k=ATTR[v].k,algos=[...document.querySelectorAll("#b-algos input:checked")].map(i=>i.value),sz=$("#b-size").value,list=sz=="ALL"?["S","M","L"].filter(x=>SIZES[x]):[sz],go=$("#b-go"),res=$("#b-res");
+if(!algos.length){res.className="res er";res.textContent="Pilih minimal satu algoritma.";return}
+go.disabled=1;res.className="res";const st=BR[bt];if(st.attr!=v){BR[bt]={attr:v}}const S=BR[bt];
+for(const z of list){const d=ALL.slice(0,SIZES[z]);S[z]={};let a2,h,qs,base;
+if(bt=="search"){a2=d.slice().sort((x,y)=>x[k]<y[k]?-1:x[k]>y[k]?1:0);h=hmap(d,k);qs=Array.from({length:100},()=>d[Math.random()*d.length|0][k]);base=qs.map(q=>SEARCH.linear(d,k,q).length)}
+for(const al of algos){res.textContent=`Menguji ${AL[al][0]} pada dataset ${SN[z]} (${fn(d.length)} data)…`;await tick();let ms,ok;
+if(bt=="sort"){const reps=d.length<1000?20:d.length<6000?3:1,cs=Array.from({length:reps},()=>d.slice()),t0=performance.now();let o;for(const c of cs)o=SORT[al](c,k);ms=Math.max((performance.now()-t0)/reps,.0005);ok=o.length==d.length&&o.every((r,i)=>i==0||o[i-1][k]<=r[k])}
+else{const a=al=="linear"||al=="hash"?d:a2,R=d.length<1000?50:d.length<6000?10:1,t0=performance.now();for(let r=0;r<R;r++)for(const q of qs)SEARCH[al](a,k,q,h);ms=Math.max((performance.now()-t0)/(qs.length*R),.0001);ok=qs.every((q,i)=>SEARCH[al](a,k,q,h).length==base[i])}
+res.textContent=`Menghitung operasi ${AL[al][0]} (${SN[z]})…`;await tick();const cw=bt=="sort"?CS[al](d.slice(),k):[qs.reduce((s,q)=>s+CQ[al](al=="linear"||al=="hash"?d:a2,k,q,h),0)/qs.length,0];S[z][al]={ms,ok,c:cw[0],w:cw[1]}}}
+go.disabled=0;res.textContent="Benchmark selesai.";bRender()}
+function bRender(){const S=BR[bt],zs=["S","M","L"].filter(z=>S[z]),o=$("#b-out");if(!zs.length){o.innerHTML="";return}
+const algos=Object.keys(S[zs[0]]).filter(a=>zs.every(z=>S[z][a]));if(!algos.length){o.innerHTML='<p class="mu">Jalankan algoritma yang sama pada tiap ukuran agar bisa dibandingkan.</p>';return}
+const nm=a=>AL[a][0],at=ATTR[$("#b-attr").value].n,unit=bt=="search"?"rata-rata per pencarian":"waktu total",xs=zs.map(z=>`${SN[z]} (${fn(SIZES[z])})`);
+let h=`<p class="mu" style="margin-bottom:8px">Atribut: ${at}. Nilai adalah ${unit}${bt=="search"?" dari 100 kueri (pra-proses sort/hash tidak dihitung)":""}.</p><div class="tw"><table><tr><th>Algoritma</th><th>Waktu</th><th>Ruang</th>${zs.map(z=>`<th class="num">${xs[zs.indexOf(z)]}</th>`).join("")}<th>Akurasi</th></tr>`;
+const fastest=z=>Math.min(...algos.map(a=>S[z][a].ms));
+for(const a of algos)h+=`<tr><td>${nm(a)}</td><td>${AL[a][1]}</td><td>${AL[a][2]}</td>${zs.map(z=>`<td class="num ${S[z][a].ms==fastest(z)?"fast":""}">${fm(S[z][a].ms)}</td>`).join("")}<td>${zs.every(z=>S[z][a].ok)?"Benar":"Salah"}</td></tr>`;
+h+=`</table></div><h2 style="margin:20px 0 8px">${bt=="sort"?"Jumlah perbandingan / pertukaran":"Jumlah perbandingan rata-rata per pencarian"}</h2><div class="tw"><table><tr><th>Algoritma</th>${xs.map(x=>`<th class="num">${x}</th>`).join("")}</tr>`+algos.map(a=>`<tr><td>${nm(a)}</td>${zs.map(z=>{const r=S[z][a];return `<td class="num">${bt=="sort"?fn(r.c)+" / "+fn(r.w):fn(Math.round(r.c*10)/10)}</td>`}).join("")}</tr>`).join("")+`</table></div>`;
+h+=`<div style="margin:22px 0 10px;display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Grafik perbandingan</h2><button class="gh" onclick="LOGY=!LOGY;bRender()">Skala: ${LOGY?"logaritmik":"linear"}</button></div>`
++lineChart("Waktu eksekusi",`Atribut: ${at} · ${unit}`,xs,algos.map(a=>({n:nm(a),v:zs.map(z=>S[z][a].ms)})),t=>t?fm(t):"0",LOGY)
++lineChart("Jumlah perbandingan",`Atribut: ${at} · ${bt=="sort"?"total perbandingan":"rata-rata per pencarian"}`,xs,algos.map(a=>({n:nm(a),v:zs.map(z=>Math.max(S[z][a].c,1))})),t=>t?fc(t):"0",LOGY);
+let n=`<div class="box ana"><h2>Analisis perbandingan antar algoritma</h2>`;
+for(const z of zs){const s=algos.map(a=>[a,S[z][a].ms]).sort((x,y)=>x[1]-y[1]),f=s[0][1],oc=algos.map(a=>[a,S[z][a].c]).sort((x,y)=>x[1]-y[1]);
+n+=`<p><b>${SN[z]} (${fn(SIZES[z])} data):</b> urutan dari tercepat: ${s.map(([a,m],i)=>`${nm(a)} (${i?fx(m/f)+"× lebih lama":fm(m)})`).join(", ")}. Perbandingan paling sedikit dilakukan ${nm(oc[0][0])}, paling banyak ${nm(oc[oc.length-1][0])}.</p>`}
+if(zs.length>1){const z0=zs[0],z1=zs[zs.length-1];n+=`<p><b>Pengaruh jumlah data:</b> data naik ${fx(SIZES[z1]/SIZES[z0])}× dari ${SN[z0]} ke ${SN[z1]}. `+algos.map(a=>`${nm(a)} ${AL[a][1]}: waktu naik ${fx(S[z1][a].ms/S[z0][a].ms)}× (teori ≈ ${fx(EST[a](SIZES[z1])/EST[a](SIZES[z0]))}×)`).join("; ")+`.</p>`}
+else n+=`<p class="mu">Jalankan ukuran dataset lain atau pilih "Semua ukuran" untuk melihat pengaruh jumlah data pada waktu eksekusi.</p>`;
+const bad=algos.filter(a=>!zs.every(z=>S[z][a].ok)),zl=zs[zs.length-1],best=algos.reduce((p,a)=>S[zl][a].ms<S[zl][p].ms?a:p);
+n+=`<p><b>Akurasi:</b> ${bad.length?`hasil ${bad.map(nm).join(", ")} tidak sesuai.`:"seluruh algoritma menghasilkan hasil yang benar pada semua ukuran."}</p><p><b>Kesimpulan:</b> pada ${SN[zl]} (${fn(SIZES[zl])} data), ${nm(best)} paling efisien dari sisi waktu (${AL[best][1]}, ruang ${AL[best][2]}).${algos.length>1?(bt=="sort"?" Algoritma O(n²) makin tertinggal dari Merge Sort O(n log n) saat data bertambah, dengan harga memori tambahan O(n) pada Merge Sort.":" Algoritma berkompleksitas kecil (Hash, Binary, Jump) jauh lebih cepat daripada Linear Search, tetapi Binary dan Jump butuh data terurut dan Hash butuh memori O(n) serta pembuatan tabel."):""}</p></div>`;
+o.innerHTML=h+n}
+$("#b-go").onclick=bench;
+/* Router */
+function route(){const p=(location.hash||"#dashboard").slice(1);["dashboard","katalog","analisis"].forEach(x=>{$("#p-"+x).hidden=x!=p});document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.p==p))}
+addEventListener("hashchange",route);
+function reload(text,src){if(!loadData(text,src))return false;BR={sort:{},search:{}};buildSizes();dash();catAlgo();catReset();bAlgos();bRender();return true}
+$("#d-up").onclick=()=>$("#d-file").click();
+$("#d-file").onchange=async e=>{const f=e.target.files[0];if(!f)return;const b=await f.arrayBuffer();let t;try{t=new TextDecoder("utf-8",{fatal:true}).decode(b)}catch(x){t=new TextDecoder("windows-1252").decode(b)}
+if(!reload(t,f.name))$("#d-hint").textContent="File tidak terbaca. Pastikan kolom: judul_lagu, artis, tahun_rilis, durasi_detik (dipisah koma, titik koma, atau tab).";e.target.value=""};
+if(!reload(window.AUDIORA_RAW||"","dataset_audiora_final_15000.csv"))$("#d-hint").textContent="data.js tidak ditemukan atau kosong. Jalankan buat_data_js.py, atau klik Muat CSV lain.";route();
+setTimeout(()=>$("#ldt").textContent="Validasi dan pembersihan data…",600);
+setTimeout(()=>{$("#ld").style.opacity=0;setTimeout(()=>$("#ld").remove(),400)},1200);
+</script>
+</body>
+</html>
